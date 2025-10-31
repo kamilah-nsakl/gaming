@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Informatika SMPIT AL-AMIN DEPOK</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .header h2 {
+            font-size: 18px;
+            font-weight: normal;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+
+        .soal {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 5px solid #3498db;
+        }
+
+        .soal h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .pilihan {
+            margin: 10px 0;
+        }
+
+        .pilihan label {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-weight: normal;
+        }
+
+        .pilihan label:hover {
+            background: #e3f2fd;
+        }
+
+        .pilihan input {
+            margin-right: 10px;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: Arial, sans-serif;
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            background: #2980b9;
+        }
+
+        .btn-success {
+            background: #27ae60;
+        }
+
+        .btn-success:hover {
+            background: #219a52;
+        }
+
+        .btn-warning {
+            background: #f39c12;
+        }
+
+        .btn-warning:hover {
+            background: #e67e22;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+        }
+
+        .hasil {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .nilai {
+            font-size: 48px;
+            font-weight: bold;
+            color: #27ae60;
+            margin: 20px 0;
+        }
+
+        .keterangan {
+            background: #e8f5e8;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #ecf0f1;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: #3498db;
+            transition: width 0.3s;
+        }
+
+        .soal-counter {
+            text-align: right;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>ULANGAN HARIAN KE 2 & 3</h1>
+            <h2>SMPIT AL-AMIN DEPOK - Tahun Pelajaran 2025/2026</h2>
+            <h2>Mata Pelajaran : Informatika</h2>
+        </div>
+
+        <div class="content">
+            <!-- Section Identitas -->
+            <div id="identitas" class="section active">
+                <h2>Data Diri</h2>
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap:</label>
+                    <input type="text" id="nama" placeholder="Masukkan nama lengkap">
+                </div>
+                <div class="form-group">
+                    <label for="kelas">Kelas:</label>
+                    <input type="text" id="kelas" placeholder="Contoh: VII A">
+                </div>
+                <div class="form-group">
+                    <label for="tanggal">Hari & Tanggal:</label>
+                    <input type="text" id="tanggal" placeholder="Contoh: Senin, 1 Januari 2025">
+                </div>
+                <button class="btn btn-success" onclick="mulaiKuis()">Mulai Kuis</button>
+            </div>
+
+            <!-- Section Pilihan Ganda -->
+            <div id="pilihan-ganda" class="section">
+                <div class="soal-counter" id="counter-pg">Soal 1/10</div>
+                <div class="progress-bar">
+                    <div class="progress" id="progress-pg"></div>
+                </div>
+                <div id="soal-pg-container"></div>
+                <div class="navigation">
+                    <button class="btn" onclick="soalSebelumnyaPG()" id="btn-prev-pg">Sebelumnya</button>
+                    <button class="btn" onclick="soalSelanjutnyaPG()" id="btn-next-pg">Selanjutnya</button>
+                    <button class="btn btn-warning" onclick="selesaiPG()">Selesai Bagian PG</button>
+                </div>
+            </div>
+
+            <!-- Section Essay -->
+            <div id="essay" class="section">
+                <div class="soal-counter" id="counter-essay">Soal Essay 1/10</div>
+                <div class="progress-bar">
+                    <div class="progress" id="progress-essay"></div>
+                </div>
+                <div id="soal-essay-container"></div>
+                <div class="navigation">
+                    <button class="btn" onclick="soalSebelumnyaEssay()" id="btn-prev-essay">Sebelumnya</button>
+                    <button class="btn" onclick="soalSelanjutnyaEssay()" id="btn-next-essay">Selanjutnya</button>
+                    <button class="btn btn-success" onclick="selesaiKuis()">Selesai Kuis</button>
+                </div>
+            </div>
+
+            <!-- Section Hasil -->
+            <div id="hasil" class="section">
+                <div class="hasil">
+                    <h2>HASIL ULANGAN HARIAN</h2>
+                    <div id="identitas-hasil"></div>
+                    <div class="nilai" id="nilai-total">0</div>
+                    <div class="keterangan">
+                        <p id="keterangan-nilai"></p>
+                    </div>
+                    <button class="btn" onclick="lihatKunciJawaban()">Lihat Kunci Jawaban</button>
+                    <button class="btn btn-warning" onclick="ulangiKuis()">Ulangi Kuis</button>
+                </div>
+            </div>
+
+            <!-- Section Kunci Jawaban -->
+            <div id="kunci-jawaban" class="section">
+                <h2>Kunci Jawaban</h2>
+                <div id="kunci-container"></div>
+                <div class="navigation">
+                    <button class="btn" onclick="kembaliKeHasil()">Kembali ke Hasil</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data soal
+        const soalPG = [
+            {
+                soal: "Berikut ini yang bukan keuntungan belajar menggunakan digital learning adalah ...",
+                pilihan: ["Pembelajaran", "Belajar dapat dilakukan kapanpun", "Lebih interaktif", "Mengasah kemampuan berpikir"],
+                jawaban: 0
+            },
+            {
+                soal: "Jenis pendekatan yang dapat dilakukan dalam proses belajar dengan tujuan bisa mencapai sesuatu yang ingin diraih adalah ...",
+                pilihan: ["Compatible value system", "File header dan library", "Computational thinking", "Function dan procedure name"],
+                jawaban: 2
+            },
+            {
+                soal: "Data yang membuat audio dan visual mengenai suatu hal adalah ...",
+                pilihan: ["Video", "Teks", "Gambar", "Bilangan"],
+                jawaban: 0
+            },
+            {
+                soal: "Guna menghapus folder sanggup dilakukan dengan cara pilih folder yang akan dihapus, lalu klik file dari sajian dan pilih...",
+                pilihan: ["Rename", "Properties", "New", "Delete"],
+                jawaban: 3
+            },
+            {
+                soal: "Progam yang biasa digunakan untuk pembuatan slide untuk presentasi agar terlihat mudah disebut ...",
+                pilihan: ["Ms. Access", "Ms. Word", "Ms. Excel", "Ms. Powerpoint"],
+                jawaban: 3
+            },
+            {
+                soal: "Berikut ini yang bukan merupakan bagian dari web browser adalah ...",
+                pilihan: ["Opera", "Mozilla Firefox", "Yahoo", "Internet Explorer"],
+                jawaban: 2
+            },
+            {
+                soal: "Suatu cara untuk mengirimkan pesan dalam format data elektronik dari satu komputer ke komputer lain disebut ...",
+                pilihan: ["Chatting", "E-mail", "Surfing", "Browsing"],
+                jawaban: 1
+            },
+            {
+                soal: "Ketika seseorang sudah terbiasa dengan computational thinking, dampaknya adalah ...",
+                pilihan: ["Menjadi generasi menunduk", "Penggunaan teknologi total", "Pola lebih berpikir kritis", "Selalu menerima apa adanya"],
+                jawaban: 2
+            },
+            {
+                soal: "Berpikir komputasional yaitu cara berpikir untuk ...",
+                pilihan: ["Menguraikan masalah", "Mempersulit masalah", "Mempergunakan berbagai macam akar", "Mengetahui akar masalah"],
+                jawaban: 0
+            },
+            {
+                soal: "Untuk mencari situs tertentu di internet, di dalam search engine dimasukkan ...",
+                pilihan: ["Keyword", "Password", "Keyboard", "Username"],
+                jawaban: 0
+            }
+        ];
+
+        const soalEssay = [
+            "Sebutkan tiga contoh mesin pencari (search engine) yang sering digunakan!",
+            "Sebutkan dua contoh perangkat input pada komputer!",
+            "Sebutkan dan jelaskan 3 manfaat internet dalam kehidupan sehari-hari, khususnya bagi pelajar!",
+            "Apa perbedaan antara download dan upload?",
+            "Menurut pendapatmu, apa dampak positif dan negatif dari penggunaan media sosial bagi remaja? Jelaskan secara singkat!",
+            "Apa yang dimaksud dengan data? dan mengapa data itu sangat penting digunakan?",
+            "Tuliskan yang kamu ketahui tentang cara membuka file!",
+            "Menurutmu apa kekurangan e-mail dibandingkan dengan surat biasa?",
+            "Jelaskan fungsi dari speaker, proyektor dan printer!",
+            "Sebutkan situs web yang menyediakan fasilitas untuk mengirimkan free e-mail!"
+        ];
+
+        const kunciEssay = [
+            "Google, Bing, Yahoo",
+            "Keyboard, Mouse",
+            "1. Sumber informasi untuk belajar\n2. Media komunikasi dengan guru dan teman\n3. Akses ke materi pembelajaran online",
+            "Download adalah mengunduh data dari internet ke perangkat kita, sedangkan upload adalah mengirim data dari perangkat kita ke internet",
+            "Positif: Memperluas pertemanan, sumber informasi\nNegatif: Kecanduan, cyberbullying, privasi terancam",
+            "Data adalah kumpulan fakta mentah yang belum diolah. Penting karena menjadi dasar pengambilan keputusan",
+            "1. Klik dua kali pada file\n2. Buka melalui program yang sesuai\n3. Drag and drop ke program",
+            "Perlu koneksi internet, kurang personal, risiko keamanan data",
+            "Speaker: mengeluarkan suara\nProyektor: menampilkan gambar ke layar besar\nPrinter: mencetak dokumen ke kertas",
+            "Gmail, Yahoo Mail, Outlook"
+        ];
+
+        // Variabel state
+        let jawabanPG = Array(soalPG.length).fill(null);
+        let jawabanEssay = Array(soalEssay.length).fill('');
+        let soalPGIndex = 0;
+        let soalEssayIndex = 0;
+
+        // Fungsi untuk menampilkan section
+        function tampilkanSection(namaSection) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(namaSection).classList.add('active');
+        }
+
+        // Fungsi mulai kuis
+        function mulaiKuis() {
+            const nama = document.getElementById('nama').value;
+            const kelas = document.getElementById('kelas').value;
+            const tanggal = document.getElementById('tanggal').value;
+
+            if (!nama || !kelas || !tanggal) {
+                alert('Harap isi semua data identitas!');
+                return;
+            }
+
+            tampilkanSoalPG(0);
+            tampilkanSection('pilihan-ganda');
+        }
+
+        // Fungsi untuk soal pilihan ganda
+        function tampilkanSoalPG(index) {
+            soalPGIndex = index;
+            const soal = soalPG[index];
+            
+            document.getElementById('counter-pg').textContent = `Soal ${index + 1}/${soalPG.length}`;
+            document.getElementById('progress-pg').style.width = `${((index + 1) / soalPG.length) * 100}%`;
+
+            let html = `
+                <div class="soal">
+                    <h3>${soal.soal}</h3>
+            `;
+
+            soal.pilihan.forEach((pilihan, i) => {
+                const checked = jawabanPG[index] === i ? 'checked' : '';
+                html += `
+                    <div class="pilihan">
+                        <label>
+                            <input type="radio" name="jawaban-pg" value="${i}" ${checked} onchange="simpanJawabanPG(${i})">
+                            ${pilihan}
+                        </label>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+            document.getElementById('soal-pg-container').innerHTML = html;
+
+            // Update tombol navigasi
+            document.getElementById('btn-prev-pg').style.display = index === 0 ? 'none' : 'block';
+            document.getElementById('btn-next-pg').style.display = index === soalPG.length - 1 ? 'none' : 'block';
+        }
+
+        function simpanJawabanPG(jawaban) {
+            jawabanPG[soalPGIndex] = jawaban;
+        }
+
+        function soalSebelumnyaPG() {
+            if (soalPGIndex > 0) {
+                tampilkanSoalPG(soalPGIndex - 1);
+            }
+        }
+
+        function soalSelanjutnyaPG() {
+            if (soalPGIndex < soalPG.length - 1) {
+                tampilkanSoalPG(soalPGIndex + 1);
+            }
+        }
+
+        function selesaiPG() {
+            const jawabanKosong = jawabanPG.filter(jawaban => jawaban === null).length;
+            if (jawabanKosong > 0) {
+                if (!confirm(`Masih ada ${jawabanKosong} soal yang belum dijawab. Lanjut ke bagian essay?`)) {
+                    return;
+                }
+            }
+            tampilkanSoalEssay(0);
+            tampilkanSection('essay');
+        }
+
+        // Fungsi untuk soal essay
+        function tampilkanSoalEssay(index) {
+            soalEssayIndex = index;
+            const soal = soalEssay[index];
+            
+            document.getElementById('counter-essay').textContent = `Soal Essay ${index + 1}/${soalEssay.length}`;
+            document.getElementById('progress-essay').style.width = `${((index + 1) / soalEssay.length) * 100}%`;
+
+            const html = `
+                <div class="soal">
+                    <h3>${soal}</h3>
+                    <textarea id="jawaban-essay" placeholder="Tulis jawaban Anda di sini..." oninput="simpanJawabanEssay(this.value)">${jawabanEssay[index]}</textarea>
+                </div>
+            `;
+
+            document.getElementById('soal-essay-container').innerHTML = html;
+
+            // Update tombol navigasi
+            document.getElementById('btn-prev-essay').style.display = index === 0 ? 'none' : 'block';
+            document.getElementById('btn-next-essay').style.display = index === soalEssay.length - 1 ? 'none' : 'block';
+        }
+
+        function simpanJawabanEssay(jawaban) {
+            jawabanEssay[soalEssayIndex] = jawaban;
+        }
+
+        function soalSebelumnyaEssay() {
+            if (soalEssayIndex > 0) {
+                tampilkanSoalEssay(soalEssayIndex - 1);
+            }
+        }
+
+        function soalSelanjutnyaEssay() {
+            if (soalEssayIndex < soalEssay.length - 1) {
+                tampilkanSoalEssay(soalEssayIndex + 1);
+            }
+        }
+
+        function selesaiKuis() {
+            const jawabanKosong = jawabanEssay.filter(jawaban => !jawaban.trim()).length;
+            if (jawabanKosong > 0) {
+                if (!confirm(`Masih ada ${jawabanKosong} soal essay yang belum dijawab. Tetap selesaikan kuis?`)) {
+                    return;
+                }
+            }
+            hitungNilai();
+            tampilkanHasil();
+        }
+
+        // Fungsi hitung nilai
+        function hitungNilai() {
+            let nilaiPG = 0;
+            jawabanPG.forEach((jawaban, index) => {
+                if (jawaban === soalPG[index].jawaban) {
+                    nilaiPG++;
+                }
+            });
+
+            // Untuk essay, semua dianggap benar (dalam implementasi nyata perlu diperiksa manual)
+            const nilaiEssay = soalEssay.length;
+
+            const totalNilaiPG = (nilaiPG / soalPG.length) * 70;
+            const totalNilaiEssay = (nilaiEssay / soalEssay.length) * 30;
+            const nilaiTotal = totalNilaiPG + totalNilaiEssay;
+
+            return {
+                nilaiPG: totalNilaiPG,
+                nilaiEssay: totalNilaiEssay,
+                total: nilaiTotal
+            };
+        }
+
+        // Fungsi tampilkan hasil
+        function tampilkanHasil() {
+            const nama = document.getElementById('nama').value;
+            const kelas = document.getElementById('kelas').value;
+            const tanggal = document.getElementById('tanggal').value;
+            const nilai = hitungNilai();
+
+            document.getElementById('identitas-hasil').innerHTML = `
+                <p><strong>Nama:</strong> ${nama}</p>
+                <p><strong>Kelas:</strong> ${kelas}</p>
+                <p><strong>Tanggal:</strong> ${tanggal}</p>
+            `;
+
+            document.getElementById('nilai-total').textContent = nilai.total.toFixed(2);
+
+            let keterangan = '';
+            if (nilai.total >= 85) {
+                keterangan = 'Sangat Baik! Pertahankan prestasimu!';
+            } else if (nilai.total >= 70) {
+                keterangan = 'Baik! Tingkatkan lagi belajarmu!';
+            } else if (nilai.total >= 60) {
+                keterangan = 'Cukup. Perlu belajar lebih giat lagi!';
+            } else {
+                keterangan = 'Perlu banyak belajar lagi. Jangan menyerah!';
+            }
+
+            document.getElementById('keterangan-nilai').textContent = keterangan;
+            tampilkanSection('hasil');
+        }
+
+        // Fungsi kunci jawaban
+        function lihatKunciJawaban() {
+            let html = '';
+
+            // Kunci PG
+            html += '<h3>Pilihan Ganda</h3>';
+            soalPG.forEach((soal, index) => {
+                const jawabanBenar = soal.pilihan[soal.jawaban];
+                const jawabanUser = jawabanPG[index] !== null ? soal.pilihan[jawabanPG[index]] : '(Tidak dijawab)';
+                const status = jawabanPG[index] === soal.jawaban ? '✅ Benar' : '❌ Salah';
+
+                html += `
+                    <div class="soal">
+                        <p><strong>Soal ${index + 1}:</strong> ${soal.soal}</p>
+                        <p><strong>Jawaban Benar:</strong> ${jawabanBenar}</p>
+                        <p><strong>Jawaban Anda:</strong> ${jawabanUser} ${status}</p>
+                    </div>
+                `;
+            });
+
+            // Kunci Essay
+            html += '<h3>Essay</h3>';
+            soalEssay.forEach((soal, index) => {
+                html += `
+                    <div class="soal">
+                        <p><strong>Soal ${index + 1}:</strong> ${soal}</p>
+                        <p><strong>Contoh Jawaban:</strong> ${kunciEssay[index]}</p>
+                        <p><strong>Jawaban Anda:</strong> ${jawabanEssay[index] || '(Tidak dijawab)'}</p>
+                    </div>
+                `;
+            });
+
+            document.getElementById('kunci-container').innerHTML = html;
+            tampilkanSection('kunci-jawaban');
+        }
+
+        function kembaliKeHasil() {
+            tampilkanSection('hasil');
+        }
+
+        function ulangiKuis() {
+            // Reset semua jawaban
+            jawabanPG = Array(soalPG.length).fill(null);
+            jawabanEssay = Array(soalEssay.length).fill('');
+            
+            // Reset form identitas
+            document.getElementById('nama').value = '';
+            document.getElementById('kelas').value = '';
+            document.getElementById('tanggal').value = '';
+            
+            tampilkanSection('identitas');
+        }
+
+        // Inisialisasi
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set tanggal otomatis
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('tanggal').value = now.toLocaleDateString('id-ID', options);
+        });
+    </script>
+</body>
+</html>
